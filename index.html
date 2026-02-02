@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emotion Analyzer</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      border: 2px solid lime;
+      padding: 20px;
+      margin: 20px;
+    }
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid lime;
+      background-color: black;
+      color: white;
+    }
+    button {
+      background-color: lime;
+      color: black;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Emotion Analyzer</h1>
+    <form id="emotionForm">
+      <label for="userText">Enter a sentence or paragraph:</label>
+      <textarea id="userText" rows="4"></textarea>
+      <button type="submit">Analyze Emotion</button>
+    </form>
+  </div>
+
+  <div class="container">
+    <h2>Analysis Result</h2>
+    <pre id="output">Waiting...</pre>
+  </div>
+
+  <script>
+    document.getElementById("emotionForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = document.getElementById("userText").value;
+      try {
+        const res = await fetch("https://jenzuwu.app.n8n.cloud/webhook/emotion-analysis", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ input: text })
+        });
+        const data = await res.json();
+        document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById("output").textContent = "Error: " + err;
+      }
+    });
+  </script>
+</body>
+</html>
